@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freedom Trail Ready — 26-Week Walking Plan</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: #f5f0e8;
+    color: #2c2416;
+    min-height: 100vh;
+    padding: 40px 16px;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: #2c4a2e;
+    line-height: 1.2;
+  }
+
+  .header p {
+    font-size: 14px;
+    color: #6b5d4a;
+    margin-top: 8px;
+    font-weight: 300;
+  }
+
+  .goal-bar {
+    background: #2c4a2e;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .goal-item {
+    text-align: center;
+    flex: 1;
+  }
+
+  .goal-item .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #a8d5a2;
+    font-weight: 700;
+  }
+
+  .goal-item .label {
+    font-size: 11px;
+    color: #7db87a;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 3px;
+  }
+
+  .goal-divider {
+    width: 1px;
+    height: 40px;
+    background: #3d6b40;
+  }
+
+  .progress-section {
+    margin-bottom: 28px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #6b5d4a;
+    margin-bottom: 8px;
+  }
+
+  .progress-track {
+    background: #e0d8cc;
+    border-radius: 99px;
+    height: 8px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #4a7c4e, #7db87a);
+  }
+
+  .phases-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .phase-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+  }
+
+  .phase-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+  .phase-card.active { box-shadow: 0 4px 20px rgba(44,74,46,0.18); }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    padding: 16px 18px;
+    gap: 14px;
+  }
+
+  .phase-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+    color: white;
+  }
+
+  .phase-meta { flex: 1; }
+
+  .phase-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #2c2416;
+  }
+
+  .phase-weeks {
+    font-size: 12px;
+    color: #8a7a6a;
+    margin-top: 2px;
+  }
+
+  .phase-miles { text-align: right; }
+
+  .phase-miles .distance {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .phase-miles .unit {
+    font-size: 10px;
+    color: #8a7a6a;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .chevron {
+    font-size: 12px;
+    color: #8a7a6a;
+    transition: transform 0.2s;
+    margin-left: 4px;
+  }
+
+  .phase-card.active .chevron { transform: rotate(180deg); }
+
+  .phase-body {
+    display: none;
+    padding: 0 18px 18px;
+    border-top: 1px solid #f0ebe0;
+  }
+
+  .phase-body.open { display: block; }
+
+  .phase-desc {
+    font-size: 14px;
+    color: #5a4e3e;
+    padding: 12px 0 14px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+    gap: 8px;
+  }
+
+  .week-item {
+    background: #f8f4ee;
+    border-radius: 10px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .week-label {
+    font-size: 10px;
+    color: #8a7a6a;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+
+  .week-miles {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 3px 0;
+  }
+
+  .week-days { font-size: 10px; color: #8a7a6a; }
+
+  .tips-section {
+    background: #fffbf4;
+    border: 1.5px solid #e8dcc8;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+
+  .tips-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: #2c4a2e;
+    margin-bottom: 14px;
+  }
+
+  .tip {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #4a3e2e;
+    line-height: 1.5;
+  }
+
+  .tip-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  .footer {
+    text-align: center;
+    font-size: 12px;
+    color: #a89880;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>🍂 Freedom Trail Ready</h1>
+    <p>26-Week Walking Plan &nbsp;·&nbsp; Goal: 3 miles comfortably by late October 2026</p>
+  </div>
+
+  <div class="goal-bar">
+    <div class="goal-item">
+      <div class="num">2 mi</div>
+      <div class="label">Starting Point</div>
+    </div>
+    <div class="goal-divider"></div>
+    <div class="goal-item">
+      <div class="num">26</div>
+      <div class="label">Weeks</div>
+    </div>
+    <div class="goal-divider"></div>
+    <div class="goal-item">
+      <div class="num">3 mi</div>
+      <div class="label">Trip Goal</div>
+    </div>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-label">
+      <span>Overall journey</span>
+      <span>Boston in October 🍁</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" style="width: 4%"></div>
+    </div>
+  </div>
+
+  <div class="phases-grid" id="phases"></div>
+
+  <div class="tips-section">
+    <div class="tips-title">🧭 Stability &amp; Safety Notes</div>
+    <div class="tip"><span class="tip-icon">🦯</span><span><strong>Consider a trekking pole or walking stick</strong> — a single pole on the dominant side dramatically improves confidence and balance on uneven ground.</span></div>
+    <div class="tip"><span class="tip-icon">👟</span><span><strong>Shoes matter most.</strong> Get fitted for a supportive walking shoe with a wide base. Brooks, New Balance, and Hoka all make excellent stability options.</span></div>
+    <div class="tip"><span class="tip-icon">🛑</span><span><strong>Skip a day if anything feels off.</strong> Consistency over months matters far more than any single walk. Rest is part of the plan.</span></div>
+    <div class="tip"><span class="tip-icon">🌤️</span><span><strong>Morning walks on flat pavement</strong> are ideal. Avoid uneven trails or wet surfaces until confidence builds.</span></div>
+    <div class="tip"><span class="tip-icon">💧</span><span><strong>Bring water on anything over 1.5 miles.</strong> Dehydration affects balance and energy more significantly in older adults.</span></div>
+    <div class="tip"><span class="tip-icon">👩‍⚕️</span><span><strong>Check with their doctor</strong> before starting, especially given stability concerns. A physical therapist evaluation can also identify any balance issues worth addressing early.</span></div>
+  </div>
+
+  <div class="footer">Built for the fall foliage trip of a lifetime 🍁</div>
+
+</div>
+
+<script>
+const phases = [
+  {
+    name: "Foundation",
+    weeks: "Weeks 1–4",
+    color: "#7aaa7d",
+    desc: "Start easy. The goal is building the habit and confidence, not distance. Three days per week with full rest days in between. If the 2-mile base walk felt iffy on stability, start at 1.5 and just feel good about it.",
+    weekData: [
+      { label: "Wk 1", miles: "1.5", days: "3×/wk" },
+      { label: "Wk 2", miles: "1.5", days: "3×/wk" },
+      { label: "Wk 3", miles: "1.75", days: "3×/wk" },
+      { label: "Wk 4", miles: "2.0", days: "3×/wk" },
+    ],
+    milesRange: "1.5 – 2.0 mi"
+  },
+  {
+    name: "Building Confidence",
+    weeks: "Weeks 5–10",
+    color: "#5c9460",
+    desc: "Add a fourth walking day and slowly increase distance. Keep one walk per week shorter and easier — a 'recovery walk.' The longer walks should feel comfortable, not challenging.",
+    weekData: [
+      { label: "Wk 5", miles: "2.0", days: "4×/wk" },
+      { label: "Wk 6", miles: "2.0", days: "4×/wk" },
+      { label: "Wk 7", miles: "2.25", days: "4×/wk" },
+      { label: "Wk 8", miles: "2.25", days: "4×/wk" },
+      { label: "Wk 9", miles: "2.5", days: "4×/wk" },
+      { label: "Wk 10", miles: "2.5", days: "4×/wk" },
+    ],
+    milesRange: "2.0 – 2.5 mi"
+  },
+  {
+    name: "Pushing to 3 Miles",
+    weeks: "Weeks 11–18",
+    color: "#3d7542",
+    desc: "The main build phase. Add distance slowly — no more than 0.25 miles per step-up. Include one longer walk per week that targets the new distance, keep the others comfortable.",
+    weekData: [
+      { label: "Wk 11", miles: "2.5", days: "4×/wk" },
+      { label: "Wk 12", miles: "2.5", days: "4×/wk" },
+      { label: "Wk 13", miles: "2.75", days: "4×/wk" },
+      { label: "Wk 14", miles: "2.75", days: "4×/wk" },
+      { label: "Wk 15", miles: "3.0", days: "4×/wk" },
+      { label: "Wk 16", miles: "3.0", days: "4×/wk" },
+      { label: "Wk 17", miles: "3.0", days: "4×/wk" },
+      { label: "Wk 18", miles: "3.0", days: "4×/wk" },
+    ],
+    milesRange: "2.5 – 3.0 mi"
+  },
+  {
+    name: "Maintenance",
+    weeks: "Weeks 19–24",
+    color: "#2c5c30",
+    desc: "Goal reached — now lock it in. Three to four 3-mile walks per week. No need to push further. The focus shifts to consistency and arriving at the trip feeling strong.",
+    weekData: [
+      { label: "Wk 19", miles: "3.0", days: "3–4×/wk" },
+      { label: "Wk 20", miles: "3.0", days: "3–4×/wk" },
+      { label: "Wk 21", miles: "3.0", days: "3–4×/wk" },
+      { label: "Wk 22", miles: "3.0", days: "3–4×/wk" },
+      { label: "Wk 23", miles: "3.0", days: "3–4×/wk" },
+      { label: "Wk 24", miles: "3.0", days: "3–4×/wk" },
+    ],
+    milesRange: "3.0 mi"
+  },
+  {
+    name: "Pre-Trip Taper",
+    weeks: "Weeks 25–26",
+    color: "#a0522d",
+    desc: "Pull back slightly the last two weeks. Shorter, easier walks only. The fitness is already banked — the goal now is arriving in Boston with fresh legs, not tired ones. No long walks in the final 3 days before departure.",
+    weekData: [
+      { label: "Wk 25", miles: "2.0", days: "3×/wk" },
+      { label: "Wk 26", miles: "1.5", days: "2×/wk" },
+    ],
+    milesRange: "1.5 – 2.0 mi"
+  }
+];
+
+const container = document.getElementById('phases');
+
+phases.forEach((phase, i) => {
+  const card = document.createElement('div');
+  card.className = 'phase-card';
+  card.innerHTML = `
+    <div class="phase-header">
+      <div class="phase-dot" style="background:${phase.color}">${i+1}</div>
+      <div class="phase-meta">
+        <div class="phase-name">${phase.name}</div>
+        <div class="phase-weeks">${phase.weeks}</div>
+      </div>
+      <div class="phase-miles">
+        <div class="distance" style="color:${phase.color}">${phase.milesRange}</div>
+        <div class="unit">per walk</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="phase-body">
+      <div class="phase-desc">${phase.desc}</div>
+      <div class="week-grid">
+        ${phase.weekData.map(w => `
+          <div class="week-item">
+            <div class="week-label">${w.label}</div>
+            <div class="week-miles" style="color:${phase.color}">${w.miles}</div>
+            <div class="week-days">${w.days}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  card.querySelector('.phase-header').addEventListener('click', () => {
+    const isActive = card.classList.contains('active');
+    document.querySelectorAll('.phase-card').forEach(c => {
+      c.classList.remove('active');
+      c.querySelector('.phase-body').classList.remove('open');
+    });
+    if (!isActive) {
+      card.classList.add('active');
+      card.querySelector('.phase-body').classList.add('open');
+    }
+  });
+  container.appendChild(card);
+});
+</script>
+</body>
+</html>
