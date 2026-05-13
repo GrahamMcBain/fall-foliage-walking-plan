@@ -209,6 +209,21 @@
     border-radius: 10px;
     padding: 10px 8px;
     text-align: center;
+    position: relative;
+  }
+
+  .week-item.completed {
+    background: #e8f5e8;
+    opacity: 0.8;
+  }
+
+  .week-checkbox {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
   }
 
   .week-label {
@@ -409,13 +424,16 @@ phases.forEach((phase, i) => {
     <div class="phase-body">
       <div class="phase-desc">${phase.desc}</div>
       <div class="week-grid">
-        ${phase.weekData.map(w => `
-          <div class="week-item">
+        ${phase.weekData.map((w, weekIndex) => {
+          const weekId = `week-${i}-${weekIndex}`;
+          return `
+          <div class="week-item" data-week-id="${weekId}">
+            <input type="checkbox" class="week-checkbox" id="${weekId}">
             <div class="week-label">${w.label}</div>
             <div class="week-miles" style="color:${phase.color}">${w.miles}</div>
             <div class="week-days">${w.days}</div>
           </div>
-        `).join('')}
+        `;}).join('')}
       </div>
     </div>
   `;
@@ -431,6 +449,43 @@ phases.forEach((phase, i) => {
     }
   });
   container.appendChild(card);
+});
+
+// localStorage functionality
+function loadProgress() {
+  const saved = localStorage.getItem('walking-plan-progress');
+  return saved ? JSON.parse(saved) : {};
+}
+
+function saveProgress(weekId, completed) {
+  const progress = loadProgress();
+  progress[weekId] = completed;
+  localStorage.setItem('walking-plan-progress', JSON.stringify(progress));
+}
+
+function updateWeekItem(weekId, completed) {
+  const weekItem = document.querySelector(`[data-week-id="${weekId}"]`);
+  if (weekItem) {
+    weekItem.classList.toggle('completed', completed);
+  }
+}
+
+// Load saved progress
+document.addEventListener('DOMContentLoaded', () => {
+  const progress = loadProgress();
+  
+  document.querySelectorAll('.week-checkbox').forEach(checkbox => {
+    const weekId = checkbox.id;
+    const isCompleted = progress[weekId] || false;
+    checkbox.checked = isCompleted;
+    updateWeekItem(weekId, isCompleted);
+    
+    checkbox.addEventListener('change', (e) => {
+      const completed = e.target.checked;
+      saveProgress(weekId, completed);
+      updateWeekItem(weekId, completed);
+    });
+  });
 });
 </script>
 </body>
